@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" translate="no"><head><meta charset="utf-8"><script src="nari-sync.js"></script>
+<html lang="ko" translate="no"><head><meta charset="utf-8"><script src="nari-sync.js"></script><script src="nari-ocr.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MSDS 관리대장</title>
 <meta name="google" content="notranslate">
@@ -82,7 +82,7 @@ body{background:#f8fafb}
 <header class="sitehd"><div class="in"><a class="brand" href="index.html">보건관리 페이지</a><nav aria-label="메뉴"><a href="health.html">보건일지</a><a href="edu.html">교육일지</a><a href="warning.html">경고표지</a><a href="msds.html" class="on" aria-current="page">MSDS 대장</a><a href="aftercare.html">사후관리</a><a href="vuln.html">취약근로자</a><a href="risk.html">위험성평가</a><a href="weather.html">기상 모니터</a><a href="rules.html">보건기준</a><a href="sos-location.html">SOS 위치 확인</a></nav></div></header>
 <div class="bar">
   <b>MSDS 관리대장 도우미</b>
-  <label class="btn pri">MSDS PDF 올리기<input id="pdfIn" type="file" accept="application/pdf" multiple hidden></label>
+  <label class="btn pri">MSDS PDF·사진 올리기<input id="pdfIn" type="file" accept="application/pdf,image/*" multiple hidden></label>
   <button class="btn" onclick="exportXlsx()">엑셀 관리대장 내보내기</button>
   <button class="btn" onclick="backup()">백업 저장</button>
   <label class="btn">백업 불러오기<input type="file" accept=".json" hidden onchange="restore(this)"></label>
@@ -97,7 +97,7 @@ body{background:#f8fafb}
       <span class="legend">새로 올리는 MSDS에 기본값이 들어갑니다. 제품별로 다시 고칠 수 있습니다.</span>
     </div>
   </div>
-  <div class="panel drop" id="drop">여기에 MSDS PDF를 끌어다 놓거나 눌러서 선택하세요 (여러 개 가능)</div>
+  <div class="panel drop" id="drop">여기에 MSDS PDF 또는 사진(JPG·PNG)을 끌어다 놓거나 눌러서 선택하세요 (여러 개 가능 · 스캔본·사진도 글자 인식으로 읽음 · 함께 고른 사진들은 한 제품의 여러 쪽)</div>
   <div class="panel"><div class="stats" id="stats"></div>
    <div class="legend" style="margin-top:6px">판정 근거: <span class="badge b-info">MSDS</span> MSDS 15번 법적규제 · <span class="badge b-gray">기준표</span> 기존 관리대장·직접 수정한 기준 · <span class="badge b-warn">불일치</span> 두 근거가 다름 → 확인 필요. 체크·주기를 고치면 같은 CAS에 다음부터 자동 적용됩니다.</div></div>
   <div id="list"></div>
@@ -541,14 +541,35 @@ async function loadPdfjs() {
   pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([b64('b64worker')], { type: 'text/javascript' }));
   return pdfjs;
 }
-async function readPdf(file) {
+async function readPdf(file, forceOCR) {
   const lib = await loadPdfjs();
   const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: 'https://cmaps.local/', cMapPacked: true, useWorkerFetch: false, isEvalSupported: false }).promise;
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const pg = await doc.getPage(i); const tc = await pg.getTextContent();
-    pages.push({ items: tc.items.filter(it => 'str' in it).map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: Math.abs(it.transform[3]) || it.height })) });
+    const items = tc.items.filter(it => 'str' in it).map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: Math.abs(it.transform[3]) || it.height }));
+    if (window.NariOCR && (forceOCR || NariOCR.needs(items))) {   // 스캔본 쪽(또는 글자층이 깨진 PDF) → 글자 인식
+      const busy = document.getElementById('busy');
+      busy.textContent = `${file.name} · 스캔본 ${i}/${doc.numPages}쪽 글자 인식 중…`;
+      NariOCR.setStatus(t => { busy.textContent = `${file.name} · 스캔본 ${i}/${doc.numPages}쪽 · ${t}`; });
+      const r = await NariOCR.pdfPage(pg);
+      pages.push({ items: NariOCR.addCasHeader(r.items) }); pages.ocr = (pages.ocr || 0) + 1;
+      continue;
+    }
+    pages.push({ items });
   }
+  return pages;
+}
+/* 사진(JPG·PNG) 여러 장 = 한 MSDS 의 여러 쪽 (파일 이름 순서) */
+async function readImages(files) {
+  const pages = [], busy = document.getElementById('busy');
+  files = [...files].sort((a, b) => a.name.localeCompare(b.name, 'ko', { numeric: true }));
+  for (let i = 0; i < files.length; i++) {
+    busy.textContent = `사진 ${i + 1}/${files.length}장 글자 인식 중…`;
+    NariOCR.setStatus(t => { busy.textContent = `사진 ${i + 1}/${files.length}장 · ${t}`; });
+    pages.push({ items: NariOCR.addCasHeader((await NariOCR.imageFile(files[i])).items) });
+  }
+  pages.ocr = files.length;
   return pages;
 }
 
@@ -616,6 +637,7 @@ function render() {
       <input style="width:110px" data-p="${pi}" data-k="hzQty" value="${esc(p.hzQty)}" placeholder="지정수량">
       ${hzBadge}${p.hzNote ? `<span class="note">⚠ ${esc(p.hzNote)}</span>` : ''}</div>
     ${p.error ? `<div class="err">${esc(p.error)} 아래 [+ 성분 추가]로 직접 입력하세요.</div>` : ''}
+    ${p.ocr ? '<div class="err" style="background:#fff8e6;border-color:#e0a100;color:#7a5200">스캔본·사진을 글자 인식으로 읽었습니다. 제품명·성분명·CAS 번호·함유량을 원본과 꼭 대조하세요. (CAS 번호는 검증 숫자로 틀린 것을 표시합니다)</div>' : ''}
     <div style="overflow-x:auto"><table class="tbl"><tr><th>물질명</th><th>CAS No.</th><th>함유량(원문)</th><th>최대</th><th>금지</th><th>허가대상</th><th>관리대상</th><th>특별관리</th><th>허용기준</th><th>측정주기</th><th>검진주기</th><th>화관법</th><th>노출기준(국내)</th><th>근거</th><th></th></tr>
     ${p.comps.map((c, ci) => {
       const casBad = c.cas && !c.valid, secret = !c.cas;
@@ -663,15 +685,25 @@ function clearAll() { if (confirm('등록한 MSDS 목록을 모두 지울까요?
 
 async function addFiles(files) {
   const busy = document.getElementById('busy'); busy.style.display = 'flex';
-  for (const f of files) {
+  files = [...files];
+  const imgs = files.filter(f => window.NariOCR && NariOCR.isImage(f));
+  const jobs = files.filter(f => !imgs.includes(f));
+  if (imgs.length) jobs.push({ imgs, name: imgs.length > 1 ? `${imgs[0].name} 외 ${imgs.length - 1}장` : imgs[0].name });
+  for (const f of jobs) {
     busy.textContent = `MSDS 읽는 중… ${f.name}`;
     try {
-      const pages = await readPdf(f);
+      const pages = f.imgs ? await readImages(f.imgs) : await readPdf(f);
       const chars = pages.reduce((a, p) => a + p.items.reduce((b, i) => b + i.str.length, 0), 0);
-      if (chars < 200) { REG.push(Object.assign(buildProduct({ product: f.name.replace(/\.pdf$/i, ''), maker: '', flam: false, hazmat: { cls: '', qty: '', src: '', est: false, note: '' }, comp: { error: '글자가 없는 스캔본 PDF입니다.' }, regs: {} }, f.name))); continue; }
-      const parsed = MSDS.parse(pages, f.name);
+      if (chars < 200) { REG.push(Object.assign(buildProduct({ product: f.name.replace(/\.(pdf|jpe?g|png)$/i, ''), maker: '', flam: false, hazmat: { cls: '', qty: '', src: '', est: false, note: '' }, comp: { error: pages.ocr ? '스캔본·사진에서 글자를 거의 읽지 못했습니다. 더 선명하게 스캔하거나 사진을 정면에서 밝게 다시 찍어 주세요.' : '글자를 읽을 수 없는 PDF입니다.' }, regs: {} }, f.name))); continue; }
+      let parsed = MSDS.parse(pages, f.name);
+      if (!pages.ocr && !f.imgs && window.NariOCR && parsed.comp && parsed.comp.error) {
+        // 글자층은 있는데 내용을 못 찾으면(글자가 깨진 PDF) 글자 인식으로 다시 읽기
+        const p2 = await readPdf(f, true); const q = MSDS.parse(p2, f.name);
+        if (q.comp && !q.comp.error) { parsed = q; pages.ocr = p2.ocr; }
+      }
       const prod = buildProduct(parsed, f.name);
-      prod.hasPdf = await pdfPut(prod.id, f.name, new Uint8Array(await f.arrayBuffer()));
+      if (pages.ocr) prod.ocr = true;
+      prod.hasPdf = f.imgs ? false : await pdfPut(prod.id, f.name, new Uint8Array(await f.arrayBuffer()));
       REG.push(prod);
     } catch (err) { console.error(err); REG.push(buildProduct({ product: f.name, maker: '', flam: false, hazmat: { cls: '', qty: '', src: '', est: false, note: '' }, comp: { error: 'PDF를 읽지 못했습니다: ' + err.message }, regs: {} }, f.name)); }
   }
@@ -682,7 +714,7 @@ const drop = document.getElementById('drop');
 drop.onclick = () => document.getElementById('pdfIn').click();
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); };
 drop.ondragleave = () => drop.classList.remove('on');
-drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); addFiles([...e.dataTransfer.files].filter(f => /pdf$/i.test(f.name))); };
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); addFiles([...e.dataTransfer.files].filter(f => /pdf$/i.test(f.name) || (window.NariOCR && NariOCR.isImage(f)))); };
 
 /* ================= 백업 ================= */
 function download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }

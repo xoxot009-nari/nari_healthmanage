@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" translate="no"><head><meta charset="utf-8"><script src="nari-sync.js"></script>
+<html lang="ko" translate="no"><head><meta charset="utf-8"><script src="nari-sync.js"></script><script src="nari-ocr.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>관리요령 · 경고표지</title>
 <meta name="google" content="notranslate">
@@ -210,8 +210,8 @@ main{max-width:1200px;padding-left:24px;padding-right:24px;box-sizing:border-box
       <div class="f" style="font-size:13px;color:#55635f">외국어 선택 (선택한 언어마다 별도 페이지로 출력)<div id="langs" class="langs"></div></div>
     </div>
     <div id="langWarn"></div>
-    <div class="drop" id="drop"><b>MSDS PDF를 끌어다 놓거나 눌러서 선택</b><br><span style="font-size:13px">한 번에 한 제품씩 만듭니다</span></div>
-    <input id="file" type="file" accept="application/pdf" hidden>
+    <div class="drop" id="drop"><b>MSDS PDF 또는 사진(JPG·PNG)을 끌어다 놓거나 눌러서 선택</b><br><span style="font-size:13px">한 번에 한 제품씩 만듭니다 · 스캔본·사진도 글자 인식으로 읽습니다 (사진은 한 제품의 여러 쪽을 함께 선택)</span></div>
+    <input id="file" type="file" accept="application/pdf,image/*" multiple hidden>
     <div id="fromReg"></div>
   </section>
   <div id="work"></div>
@@ -1026,15 +1026,36 @@ async function loadPdfjs() {
   pdfjs.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([b64('b64worker')], { type: 'text/javascript' }));
   return pdfjs;
 }
-async function readPages(bytes) {
+async function readPages(bytes, forceOCR) {
   const lib = await loadPdfjs();
   const doc = await lib.getDocument({ data: bytes, cMapUrl: 'https://cmaps.local/', cMapPacked: true, useWorkerFetch: false, isEvalSupported: false }).promise;
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const pg = await doc.getPage(i); const vp = pg.getViewport({ scale: 1 }); const tc = await pg.getTextContent();
     const items = tc.items.filter(it => 'str' in it).map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, size: Math.hypot(it.transform[2], it.transform[3]) || Math.abs(it.transform[0]) }));
+    if (window.NariOCR && (forceOCR || NariOCR.needs(items))) {   // 스캔본 쪽(또는 글자층이 깨진 PDF) → 글자 인식
+      $('busy').textContent = `스캔본 ${i}/${doc.numPages}쪽 글자 인식 중…`;
+      NariOCR.setStatus(t => { $('busy').textContent = `스캔본 ${i}/${doc.numPages}쪽 · ${t}`; });
+      const r = await NariOCR.pdfPage(pg, { Pict });
+      pages.push({ words: C.pageWords(r.items, r.pageH), images: r.images });
+      pages.ocr = (pages.ocr || 0) + 1;
+      continue;
+    }
     pages.push({ words: C.pageWords(items, vp.height), images: await pageImages(lib, pg, vp) });
   }
+  return pages;
+}
+/* 사진(JPG·PNG) 여러 장 = 한 MSDS 의 여러 쪽 (파일 이름 순서) */
+async function readImagePages(files) {
+  const pages = [];
+  files = [...files].sort((a, b) => a.name.localeCompare(b.name, 'ko', { numeric: true }));
+  for (let i = 0; i < files.length; i++) {
+    $('busy').textContent = `사진 ${i + 1}/${files.length}장 글자 인식 중…`;
+    NariOCR.setStatus(t => { $('busy').textContent = `사진 ${i + 1}/${files.length}장 · ${t}`; });
+    const r = await NariOCR.imageFile(files[i], { Pict });
+    pages.push({ words: C.pageWords(r.items, r.pageH), images: r.images });
+  }
+  pages.ocr = files.length;
   return pages;
 }
 /* 쪽 안의 그림 위치(그림문자 후보)를 찾아 144dpi로 그려 잘라낸다 (pdfplumber와 같은 기준) */
@@ -1085,33 +1106,58 @@ let A = null, S = null, fileName = '';
 const TITLES = { handling: '가. 안전취급요령 (MSDS 7항)', storage: '나. 안전한 저장방법 (MSDS 7항)', eye: '응급조치 - 눈 (MSDS 4항)', skin: '응급조치 - 피부 (MSDS 4항)', inhale: '응급조치 - 흡입 (MSDS 4항)', ingest: '응급조치 - 섭취 (MSDS 4항)', incident: '사고 시 대처방법 (MSDS 5·6항)' };
 const KEYS = Object.keys(TITLES);
 
-async function openPdf(bytes, name) {
-  $('busy').style.display = 'flex';
+let OCRMODE = false;
+async function openPdf(bytes, name, imgs) {
+  $('busy').textContent = 'MSDS를 읽는 중…'; $('busy').style.display = 'flex';
   try {
-    const pages = await readPages(bytes);
-    if (pages.reduce((a, p) => a + p.words.length, 0) < 30) throw new Error('글자가 없는 스캔본 PDF입니다. 글자를 읽을 수 있는 MSDS가 필요합니다.');
+    let pages = imgs ? await readImagePages(imgs) : await readPages(bytes.slice());
+    if (!pages.ocr && window.NariOCR) {   // 글자층은 있는데 내용을 못 찾으면(글자가 깨진 PDF) 글자 인식으로 다시 읽기
+      const B = C.analyze(pages, D, () => []);
+      if (!B.info.product && !B.sec2.H.length && !B.sec2.P.length) pages = await readPages(bytes.slice(), true);
+    }
+    OCRMODE = !!pages.ocr;
+    if (pages.reduce((a, p) => a + p.words.length, 0) < 30) throw new Error(OCRMODE ? '스캔본·사진에서 글자를 거의 읽지 못했습니다. 더 선명하게 스캔하거나(300dpi 이상), 사진을 정면에서 밝게 다시 찍어 주세요.' : '글자를 읽을 수 없는 PDF입니다.');
     const refs = await loadRefs();
     A = C.analyze(pages, D, imgs => Pict.matchPictograms(imgs, refs));
     fileName = name;
     S = { product: A.info.product, company: A.info.company, address: A.info.address, phone: A.info.phone, signal: A.sec2.signal, ghs: [...A.ghs], ppe: A.ppe, sel: {}, h: [...A.label_default.H], p: {} };
-    for (const k of KEYS) S.sel[k] = A.defaults[k].map(t => A.cands[k].indexOf(t)).filter(i => i >= 0);
+    for (const k of KEYS) S.sel[k] = A.defaults[k].map(t => A.cands[k].indexOf(t)).filter(i => i >= 0 && !(OCRMODE && NariOCR.suspicious(A.cands[k][i])));
     for (const [g] of C.LABEL_GROUPS) S.p[g] = [...(A.label_default[g] || [])];
+    if (OCRMODE) {   // 글자가 깨진 것으로 보이는 문구는 기본 선택에서 뺌
+      S.h = S.h.filter(i => !NariOCR.suspicious((A.sec2.H[i] || {}).text));
+      for (const [g] of C.LABEL_GROUPS) S.p[g] = S.p[g].filter(i => !NariOCR.suspicious((A.sec2.P[i] || {}).text));
+    }
     render();
   } catch (e) { $('work').innerHTML = `<section class="card"><div class="warn">MSDS를 읽지 못했습니다: ${esc(e.message)}</div></section>`; console.error(e); }
-  $('busy').style.display = 'none';
+  $('busy').style.display = 'none'; $('busy').textContent = 'MSDS를 읽는 중…';
 }
 
 function optList(group, texts, chosen, limit, extra) {
   return texts.map((t, i) => {
     const on = chosen.includes(i), dis = !on && limit && chosen.length >= limit;
-    return `<label class="opt ${dis ? 'dis' : ''}"><input type="checkbox" data-g="${group}" data-i="${i}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}><span>${esc(t)}${extra && extra(t) ? `<br><span class="bad">⚠ ${extra(t)}</span>` : ''}</span></label>`;
+    const sus = OCRMODE && NariOCR.suspicious(t);
+    return `<label class="opt ${dis ? 'dis' : ''}"><input type="checkbox" data-g="${group}" data-i="${i}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}><span>${esc(t)}${extra && extra(t) ? `<br><span class="bad">⚠ ${extra(t)}</span>` : ''}${sus ? '<br><span class="bad">⚠ 글자 인식이 불확실합니다(영문 조각). ✎ 고치기로 원본과 대조해 고친 뒤 선택하세요.</span>' : ''}</span>${OCRMODE ? `<button type="button" class="ocr-ed" data-edg="${group}" data-edi="${i}" title="원본과 대조해 문장 고치기" style="margin-left:auto;flex:none;padding:2px 8px;font-size:12px;border:1px solid #c9d3cf;border-radius:6px;background:#fff;cursor:pointer;white-space:nowrap">✎ 고치기</button>` : ''}</label>`;
   }).join('');
 }
+/* 글자 인식(스캔본)일 때만: 문장 직접 고치기 */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ocr-ed'); if (!b || !A) return;
+  e.preventDefault(); e.stopPropagation();
+  const g = b.dataset.edg, i = +b.dataset.edi;
+  let get, set;
+  if (KEYS.includes(g)) { get = () => A.cands[g][i]; set = v => { A.cands[g][i] = v; }; }
+  else if (g === 'h') { get = () => A.sec2.H[i].text; set = v => { A.sec2.H[i].text = v; }; }
+  else if (g.startsWith('p_')) { const gi = A.sec2.P.map((p, j) => j).filter(j => C.pGroup(A.sec2.P[j].code) === g.slice(2)); get = () => A.sec2.P[gi[i]].text; set = v => { A.sec2.P[gi[i]].text = v; }; }
+  else return;
+  const v = prompt('원본 MSDS를 보면서 문장을 고쳐 주세요.', get());
+  if (v != null && v.trim()) { set(v.trim()); render(); }
+}, true);
 const dmg = t => C.damaged(t) ? '줄바꿈으로 문장이 섞였을 수 있습니다. 원본과 대조하세요.' : '';
 
 function render() {
   const H = A.sec2.H, P = A.sec2.P;
-  let html = `<section class="card"><h2>1. 제품·공급자 정보 <span style="font-weight:400;font-size:13px;color:#6b7a75">MSDS 1항·2항 · ${esc(fileName)}</span></h2>
+  let html = OCRMODE ? `<section class="card"><div class="warn"><b>스캔본·사진을 글자 인식으로 읽었습니다.</b> 유해·위험문구와 예방조치문구는 번호에 맞는 표준 문장으로 바꿨지만, 나머지 문장은 틀린 글자가 있을 수 있습니다. 인쇄 전에 <b>제품명·신호어·그림문자·H/P 번호·관리요령 문장</b>을 원본과 꼭 대조하고, 틀린 문장은 <b>✎ 고치기</b>로 바로잡아 주세요. ⚠ 표시 문장은 기본 선택에서 뺐습니다.</div></section>` : '';
+  html += `<section class="card"><h2>1. 제품·공급자 정보 <span style="font-weight:400;font-size:13px;color:#6b7a75">MSDS 1항·2항 · ${esc(fileName)}</span></h2>
   <div class="grid">
     <label class="f">제품명<input data-k="product" value="${esc(S.product)}"></label>
     <label class="f">주소<input data-k="address" value="${esc(S.address)}"></label>
@@ -1206,12 +1252,18 @@ document.addEventListener('change', e => {
 });
 function keepScroll(fn) { const y = window.scrollY; const prevOn = $('prevBox') && $('prevBox').classList.contains('on'); const kind = prevOn ? $('frame').dataset.kind : null; fn(); window.scrollTo(0, y); if (kind) preview(kind), window.scrollTo(0, y); }
 
-$('file').onchange = async e => { const f = e.target.files[0]; if (f) await openPdf(new Uint8Array(await f.arrayBuffer()), f.name); e.target.value = ''; };
+async function openFiles(list) {
+  list = [...list];
+  const imgs = list.filter(f => NariOCR.isImage(f)), pdf = list.find(f => /pdf$/i.test(f.name) || f.type === 'application/pdf');
+  if (pdf) await openPdf(new Uint8Array(await pdf.arrayBuffer()), pdf.name);
+  else if (imgs.length) await openPdf(null, imgs.length > 1 ? `${imgs[0].name} 외 ${imgs.length - 1}장` : imgs[0].name, imgs);
+}
+$('file').onchange = async e => { if (e.target.files.length) await openFiles(e.target.files); e.target.value = ''; };
 const drop = $('drop');
 drop.onclick = () => $('file').click();
 drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); };
 drop.ondragleave = () => drop.classList.remove('on');
-drop.ondrop = async e => { e.preventDefault(); drop.classList.remove('on'); const f = [...e.dataTransfer.files].find(f => /pdf$/i.test(f.name)); if (f) await openPdf(new Uint8Array(await f.arrayBuffer()), f.name); };
+drop.ondrop = async e => { e.preventDefault(); drop.classList.remove('on'); if (e.dataTransfer.files.length) await openFiles(e.dataTransfer.files); };
 
 /* MSDS 관리대장에서 넘어온 경우: 같은 브라우저에 보관된 PDF를 바로 연다 */
 function idb() { return new Promise((res, rej) => { const r = indexedDB.open('msds_pdfs', 1); r.onupgradeneeded = () => r.result.createObjectStore('pdfs'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
