@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Nari's 보건관리</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzBhNmY5NCIvPjxwYXRoIGQ9Ik01IDE3aDZsMy03IDUgMTMgMy02aDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* 상단 바 (시안 1 · 미니멀 화이트) */
+.sitehd{background:#fff;border-bottom:1px solid #e5e7eb;position:relative;z-index:5}
+.sitehd .in{max-width:1200px;margin:0 auto;padding:0 24px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sitehd .brand{font-size:20px;font-weight:800;letter-spacing:-.02em;color:#111827;text-decoration:none;padding:12px 0}
+.sitehd nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 0}
+.sitehd nav a{text-decoration:none;font-size:14px;font-weight:500;color:#4b5563;padding:10px 14px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.sitehd nav a:hover{background:#f3f4f6;color:#111827}
+.sitehd nav a.on{background:#e6f4f9;color:#0a6f94;font-weight:700}
+.sitehd a:focus-visible{outline:3px solid #0a6f94;outline-offset:2px}
+@media(max-width:600px){.sitehd .in{padding:0 14px}.sitehd nav{padding:0 0 8px;margin-left:-10px}.sitehd nav a{padding:8px 10px;font-size:13.5px}.ptitle{padding:20px 14px 0}}
+.ptitle{max-width:1200px;margin:0 auto;padding:28px 24px 0}
+.ptitle h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.ptitle p{margin:4px 0 0;font-size:14px;color:#4b5563}
+@media print{.sitehd,.ptitle{display:none!important}}
+/* 끝: 상단 바 */
+*{box-sizing:border-box}
+body{margin:0;background:#ffffff;color:#111827;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:15px;word-break:keep-all}
+main{max-width:1200px;margin:0 auto;padding:24px 24px 60px;display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:22px 24px}
+.card h2{margin:0 0 4px;font-size:18px;font-weight:800;color:#111827}
+.card .hint{margin:0 0 14px;font-size:13px;color:#4b5563}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}
+label.f,div.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#4b5563}
+.f input,.f select,.f textarea,input.in,select.in,textarea.in{font:inherit;font-size:15px;padding:9px 11px;border:1px solid #d1d5db;border-radius:8px;color:#111827;background:#fff;width:100%}
+textarea.in,.f textarea{resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid #0a6f94;outline-offset:0;border-color:#0a6f94}
+.drop{border:2px dashed #aab4bc;border-radius:12px;padding:26px;text-align:center;color:#3e4a54;background:#fafbfc;cursor:pointer}
+.drop.on{background:#e6f4f9;border-color:#0a6f94}
+.drop b{color:#111827}
+.btn{font:inherit;font-size:15px;font-weight:700;padding:11px 20px;border-radius:8px;border:1px solid #111827;background:#fff;color:#111827;cursor:pointer;display:inline-block;text-decoration:none}
+.btn.pri{background:#111827;color:#fff}
+.btn.sm{font-size:13px;padding:6px 12px;font-weight:500}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid #0a6f94;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.warn{background:#fff5e6;border:1px solid #f0d3a2;color:#7a4b00;border-radius:8px;padding:8px 12px;font-size:13.5px;margin:6px 0}
+.info{background:#eaf7fc;border:1px solid #bfe5f4;color:#0b4a63;border-radius:8px;padding:8px 12px;font-size:13.5px;margin:6px 0}
+.ok{background:#e9f6ee;border:1px solid #bfe3cc;color:#155d2f;border-radius:8px;padding:8px 12px;font-size:13.5px;margin:6px 0}
+.note{font-size:12.5px;color:#6b7280;margin:0}
+.tiles{display:flex;flex-wrap:wrap;gap:10px}
+.tile{border:2px solid #e5e7eb;border-radius:10px;padding:6px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:#4b5563;font-family:inherit}
+.tile img{width:60px;height:60px}
+.tile.on{border-color:#0a6f94;background:#e6f4f9;color:#0b4a63;font-weight:700}
+.frame{width:100%;height:1180px;border:1px solid #d1d5db;border-radius:8px;background:#fff}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.8);display:none;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#111827;z-index:50}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.metric{background:#f8fafb;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px}
+.metric .l{font-size:12.5px;color:#4b5563}.metric .v{font-size:20px;font-weight:700;margin-top:2px}
+.metric.hot{background:#fff3cd}
+.tbl{display:grid;gap:6px;align-items:center}
+.tbl .h{font-size:12.5px;font-weight:700;color:#4b5563}
+.tbl input,.tbl select{font:inherit;font-size:14px;padding:7px 9px;border:1px solid #d1d5db;border-radius:7px;width:100%;background:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.tabs button{font:inherit;font-size:13.5px;padding:6px 12px;border-radius:8px;border:1px solid #d1d5db;background:#fff;cursor:pointer}
+.tabs button.on{background:#e6f4f9;color:#0a6f94;border-color:#0a6f94;font-weight:700}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:6px 9px;border-radius:8px;cursor:pointer;line-height:1.5;font-size:14.5px}
+.chk:hover{background:#f8fafb}
+.chk input{margin-top:4px;width:17px;height:17px;flex:none;accent-color:#111827}
+details{border:1px solid #e5e7eb;border-radius:10px;padding:8px 12px;margin-top:8px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.ms{position:relative}
+.ms .box{min-height:36px;border:1px solid #d1d5db;border-radius:7px;padding:3px 5px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:#fff;cursor:text}
+.ms .tag{background:#e6f4f9;color:#0b4a63;border-radius:6px;padding:2px 6px;font-size:13px;display:flex;gap:4px;align-items:center}
+.ms .tag button{border:0;background:none;cursor:pointer;color:#0b4a63;font-size:13px;padding:0}
+.ms .box input{border:0;outline:0;flex:1;min-width:70px;padding:4px;font-size:14px}
+.ms .list{position:absolute;z-index:20;left:0;right:0;top:100%;background:#fff;border:1px solid #d1d5db;border-radius:8px;max-height:220px;overflow:auto;display:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.ms .list div{padding:7px 10px;cursor:pointer;font-size:14px}
+.ms .list div:hover,.ms .list div.act{background:#e6f4f9}
+@media(max-width:760px){.grid,.grid3{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.frame{height:820px}.tblwrap{overflow-x:auto}.tbl{min-width:760px}}
+
+</style><style>.nari-wordmark{font-family:Georgia,serif;font-size:30px;font-style:italic;color:#0a6f94;line-height:1.25;margin-bottom:8px} .sitehd .brand{line-height:1.15} .sitehd .brand small{display:block;font-family:Georgia,serif;font-style:italic;font-size:15px;color:#0a6f94;font-weight:400;letter-spacing:normal;margin-bottom:3px}</style></head><body>
+<style>
+.home{max-width:1200px;margin:0 auto;padding:48px 24px 40px;display:flex;flex-direction:column;gap:28px}
+.home h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.02em;color:#111827}
+.home .sub{margin:6px 0 0;font-family:Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:1.4px;color:#6b7280}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+a.mc{text-decoration:none;color:#111827;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;transition:border-color .15s, box-shadow .15s}
+a.mc:hover{border-color:#0a6f94;box-shadow:0 4px 14px rgba(17,24,39,.06)}
+a.mc:focus-visible{outline:3px solid #0a6f94;outline-offset:2px}
+.mc .ic{width:48px;height:48px;border-radius:50%;background:#e6f4f9;display:flex;align-items:center;justify-content:center}
+.mc h2{margin:0;font-size:18px;font-weight:700}
+.mc p{margin:0;font-size:14px;line-height:1.65;color:#4b5563}
+.mc .go{margin-top:auto;font-size:14px;font-weight:700;color:#0a6f94}
+.home .note{margin:0}
+@media(max-width:1060px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:1fr}.home{padding-top:28px}.home h1{font-size:28px}}
+</style>
+<header class="sitehd"><div class="in"><a class="brand" href="index.html"><small>Nari's</small>보건관리</a><nav aria-label="메뉴"><a href="health.html">보건일지</a><a href="edu.html">교육일지</a><a href="warning.html">경고표지</a><a href="msds.html">MSDS 대장</a><a href="aftercare.html">사후관리</a><a href="vuln.html">취약근로자</a><a href="risk.html">위험성평가</a><a href="weather.html">기상 모니터</a><a href="rules.html">보건기준</a><a href="sos-location.html">SOS 위치 확인</a></nav></div></header>
+<main class="home">
+  <div><div class="nari-wordmark">Nari's</div><h1>보건관리</h1><p class="sub">CONSTRUCTION HEALTH MANAGEMENT</p></div>
+  <div class="cards"><a class="mc" href="health.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><h2>보건일지</h2><p>날짜·현장 날씨·온열·한랭 단계가 자동으로 들어가고, 혈압·교육·점검 내용을 골라 보건업무일지를 인쇄합니다.</p><span class="go">열기 →</span></a><a class="mc" href="edu.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><path d="M8 9h6"/><path d="M8 13h6"/></svg></span><h2>MSDS 교육일지</h2><p>MSDS PDF를 올리면 법정 교육내용·GHS 그림문자·보호구가 채워진 교육일지(사진대지 포함)를 만듭니다.</p><span class="go">열기 →</span></a><a class="mc" href="warning.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span><h2>관리요령 · 경고표지</h2><p>MSDS PDF로 화학물질 관리요령과 경고표지(외국어 포함)를 만들어 인쇄합니다.</p><span class="go">열기 →</span></a><a class="mc" href="msds.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h2>MSDS 관리대장</h2><p>MSDS PDF를 올리면 제품·구성성분·CAS·노출기준을 읽어 현장 양식의 MSDS 관리대장 엑셀을 만듭니다.</p><span class="go">열기 →</span></a><a class="mc" href="aftercare.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h2>건강상담 및 사후관리</h2><p>건강진단 결과지를 올리거나 입력하면 근로자별 사후관리 출력물(A4)을 만들어 인쇄합니다.</p><span class="go">열기 →</span></a><a class="mc" href="vuln.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8v5M17 16h.01"/></svg></span><h2>취약근로자 관리대장</h2><p>고령근로자(만 60세 이상)·혈압 기준으로 취약근로자를 분류하고, 채용 필수 서류 확인·관리대장·건강상담일지를 관리합니다.</p><span class="go">열기 →</span></a><a class="mc" href="risk.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h2>보건 위험성평가</h2><p>공종별 보건 유해요인과 화학물질을 골라 상·중·하로 평가하고, 현장 양식 그대로 엑셀로 내보냅니다.</p><span class="go">열기 →</span></a><a class="mc" href="weather.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 10v7"/></svg></span><h2>현장 기상 모니터</h2><p>현장 위치의 체감온도·한랭·미세먼지 예보와 지난 기록을 보고, 현장 측정값을 기록합니다.</p><span class="go">열기 →</span></a><a class="mc" href="rules.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg></span><h2>보건기준 핵심정리</h2><p>산업안전보건기준에 관한 규칙 중 건설현장에 자주 쓰는 보건 조문을 검색하고 원문으로 바로 갑니다.</p><span class="go">열기 →</span></a><a class="mc" href="sos-location.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h2>SOS 위치 확인</h2><p>위급상황 시 근로자의 위치를 확인할 수 있도록 위치 전송 링크와 QR코드를 생성합니다.</p><span class="go">열기 →</span></a></div>
+  <p class="note">입력한 내용과 올린 파일은 이 기기의 브라우저 안에서만 처리·저장되며 외부로 전송되지 않습니다. 보건일지·현장 기상 모니터는 날씨 조회를 위해 현장 좌표만 날씨 서비스로, 주소 검색 때는 검색어만 지도 서비스(OpenStreetMap)로 보냅니다.</p>
+</main>
+
+</body></html>
