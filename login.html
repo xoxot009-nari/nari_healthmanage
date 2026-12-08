@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko" translate="no"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>로그인 · Nari's 보건관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f3f5f7;font-family:"Noto Sans KR",system-ui,sans-serif;color:#1f2d3a}
+  .card{width:100%;max-width:380px;margin:20px;padding:30px 26px 24px;background:#fff;border:1px solid #d8dee4;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+  h1{margin:0 0 2px;font-size:22px;font-weight:800}
+  .sub{margin:0 0 22px;color:#6b7785;font-size:12px;letter-spacing:.08em}
+  label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700}
+  input{width:100%;padding:11px 12px;border:1px solid #cfd8df;border-radius:9px;font:inherit;font-size:15px}
+  input:focus{outline:2px solid #0f766e33;border-color:#0f766e}
+  button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:9px;background:#0f766e;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.6;cursor:default}
+  .link{display:inline-block;margin-top:14px;color:#0f766e;font-size:13px;background:none;border:0;padding:0;width:auto;cursor:pointer;text-decoration:underline;font-weight:500}
+  .msg{min-height:20px;margin-top:14px;font-size:13px;line-height:1.5}
+  .msg.err{color:#b42318}.msg.ok{color:#0f766e}
+  .note{margin-top:18px;padding-top:14px;border-top:1px solid #eef1f4;color:#6b7785;font-size:12px;line-height:1.6}
+</style></head>
+<body>
+<form class="card" id="f" autocomplete="on">
+  <h1>Nari's 보건관리</h1>
+  <p class="sub">CONSTRUCTION HEALTH MANAGEMENT</p>
+  <label for="email">이메일</label>
+  <input id="email" type="email" autocomplete="username" required>
+  <label for="pw">비밀번호</label>
+  <input id="pw" type="password" autocomplete="current-password" required>
+  <button id="go" type="submit">로그인</button>
+  <button class="link" id="reset" type="button">비밀번호를 잊으셨나요?</button>
+  <div class="msg" id="msg"></div>
+  <div class="note">로그인하면 입력한 기록과 올린 서류가 클라우드에 저장되어, 다른 컴퓨터에서 로그인해도 똑같이 보입니다. 함께 쓰는 컴퓨터에서는 다 쓰고 오른쪽 아래 ☁ 버튼 → <b>로그아웃 + 이 컴퓨터에서 기록 지우기</b>를 눌러 주세요.</div>
+</form>
+<script type="module">
+import { fb, configured, currentUser } from './nari-firebase.js';
+const $ = id => document.getElementById(id);
+const msg = (t, ok) => { $('msg').textContent = t; $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); };
+const nextRaw = new URLSearchParams(location.search).get('next') || '';
+const next = /^[\w\-]+\.html([?#].*)?$/.test(nextRaw) && !/^login\.html/.test(nextRaw) ? nextRaw : 'index.html';
+const why = e => ({
+  'auth/invalid-credential': '이메일 또는 비밀번호가 맞지 않습니다.',
+  'auth/wrong-password': '이메일 또는 비밀번호가 맞지 않습니다.',
+  'auth/user-not-found': '이메일 또는 비밀번호가 맞지 않습니다.',
+  'auth/invalid-email': '이메일 형식이 올바르지 않습니다.',
+  'auth/missing-password': '비밀번호를 입력해 주세요.',
+  'auth/too-many-requests': '로그인 시도가 너무 많습니다. 잠시 뒤 다시 시도해 주세요.',
+  'auth/network-request-failed': '인터넷 연결을 확인해 주세요.',
+  'auth/user-disabled': '사용이 중지된 계정입니다.',
+  'auth/operation-not-allowed': 'Firebase에서 "이메일/비밀번호" 로그인이 켜져 있지 않습니다.',
+  'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'firebase-config.js의 apiKey가 올바르지 않습니다.'
+}[e && e.code] || ('로그인하지 못했습니다. (' + ((e && (e.code || e.message)) || e) + ')'));
+
+if (!configured) {
+  msg('아직 Firebase 설정(firebase-config.js)이 되어 있지 않습니다. 안내서의 설정 단계를 먼저 마쳐 주세요.');
+  $('go').disabled = true;
+} else {
+  currentUser().then(u => { if (u) location.replace(next); }).catch(() => {});
+}
+$('f').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  $('go').disabled = true; msg('로그인 중…', true);
+  try {
+    const { auth, A } = await fb();
+    await A.setPersistence(auth, A.browserLocalPersistence);
+    await A.signInWithEmailAndPassword(auth, $('email').value.trim(), $('pw').value);
+    msg('로그인되었습니다. 이동합니다…', true);
+    location.replace(next);
+  } catch (e) { msg(why(e)); $('go').disabled = false; }
+});
+$('reset').onclick = async () => {
+  const em = $('email').value.trim();
+  if (!em) { msg('위에 이메일을 먼저 입력한 뒤 눌러 주세요.'); $('email').focus(); return; }
+  try {
+    const { auth, A } = await fb();
+    A.useDeviceLanguage && A.useDeviceLanguage(auth);
+    await A.sendPasswordResetEmail(auth, em);
+    msg('비밀번호 재설정 메일을 보냈습니다. 메일함(스팸함 포함)을 확인해 주세요.', true);
+  } catch (e) { msg(why(e)); }
+};
+</script>
+</body></html>

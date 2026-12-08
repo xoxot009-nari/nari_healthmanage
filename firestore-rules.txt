@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 내 계정(UID)만 내 기록을 읽고 쓸 수 있음. 아래 "여기에_내_UID" 를 내 UID로 바꾸세요.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null
+                         && request.auth.uid == userId
+                         && userId == "여기에_내_UID";
+    }
+  }
+}
