@@ -143,7 +143,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     if (!document.getElementById('sg-css')) { const st = document.createElement('style'); st.id = 'sg-css'; st.textContent = CSS; document.head.appendChild(st); }
     const cur = opts.current();
     host.innerHTML = `<div class="sg">
-  <div class="sgrow"><input class="sgq" placeholder="현장 주소나 건물·동 이름 (예: 전주시 완산구 삼천동, 평택시 청북읍)" aria-label="현장 주소 검색"><button type="button" class="sgbtn pri">주소 검색</button></div>
+  <div class="sgrow"><input class="sgq" placeholder="현장 주소나 건물·동 이름 (예: 평택시 청북읍, 평택시 고덕동)" aria-label="현장 주소 검색"><button type="button" class="sgbtn pri">주소 검색</button></div>
   <div class="sglist" hidden></div>
   <p class="sgmsg"></p>
   <iframe class="sgmap" title="현장 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
