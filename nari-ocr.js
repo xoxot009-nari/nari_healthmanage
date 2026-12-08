@@ -90,11 +90,12 @@
     g.putImageData(d, 0, 0);
     return c;
   }
-  function inkRatio(c) {
-    const g = c.getContext('2d', { willReadFrequently: true }), st = Math.max(2, Math.round(c.width / 300));
-    const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0, ink = 0;
-    for (let y = 0; y < c.height; y += st) for (let x = 0; x < c.width; x += st) { const i = (y * c.width + x) * 4; n++; if (d[i] + d[i + 1] + d[i + 2] < 600) ink++; }
-    return ink / Math.max(1, n);
+  function inkRatio(c) {   // 쪽을 작게 줄여서(평균) 글자 흔적이 있는지 봄 — 가는 글자도 놓치지 않도록
+    const w = 300, h = Math.max(1, Math.round(c.height * 300 / c.width)), t = mk(w, h), g = t.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.drawImage(c, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h).data; let ink = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] < 690) ink++;
+    return ink / (w * h);
   }
 
   /* ---------- GHS 그림문자(빨간 마름모) 찾기 ---------- */

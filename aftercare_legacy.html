@@ -795,7 +795,7 @@ async function smoothRender(job,g){const Ps=[window.CanvasRenderingContext2D,win
 async function fileToPages(file,onp){ // → {pages:[jpeg dataURL], text:'', textPages}
   const out={pages:[],text:'',structured:null};
   if(/pdf$/i.test(file.type)||/\.pdf$/i.test(file.name)){
-    const lib=await loadPdfjs();const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),cMapUrl:'https://cmaps.local/',cMapPacked:true,useWorkerFetch:false,isEvalSupported:false}).promise;
+    const lib=await loadPdfjs();const doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),cMapUrl:'https://cmaps.local/',cMapPacked:true,wasmUrl:new URL('lib/pdfjs-wasm/',location.href).href,useWorkerFetch:false,isEvalSupported:false}).promise;
     for(let i=1;i<=doc.numPages;i++){onp&&onp(`PDF ${i}/${doc.numPages}쪽 읽는 중`);const pg=await doc.getPage(i);
       const tc=await pg.getTextContent();const items=tc.items.filter(t=>'str' in t).map(t=>({str:t.str,x:t.transform[4],y:t.transform[5],w:t.width,h:Math.abs(t.transform[3])||t.height}));out.text+=pdfLines(items)+'\n';const table=preciseTable(items,pg.getViewport({scale:1}).width);if(table)out.structured=table;
       const vp0=pg.getViewport({scale:1}),sc=Math.min(3.5,2400/vp0.width),vp=pg.getViewport({scale:sc});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);

@@ -240,16 +240,16 @@ main{max-width:1200px;padding-left:24px;padding-right:24px;box-sizing:border-box
   const LIMITS = { handling: [4, 4], storage: [4, 4], eye: [2, 2], skin: [2, 2], inhale: [2, 2], ingest: [2, 2], incident: [4, 4] };
 
   /* ───────── 1. PDF → 칸/항목 ───────── */
-  const HEAD = R('^\\s*(?:제\\s*|섹션\\s*|Section\\s*|SECTION\\s*)?(1[0-6]|[1-9])\\s*(?:[.．:：]|항(?!' + WD + '))\\s*([^\\d\\s].*)$');
+  const HEAD = R('^\\s*(?:제\\s*|섹션\\s*|Section\\s*|SECTION\\s*)?(1[0-6]|[1-9])\\s*(?:[.．:：]|항(?!' + WD + ')|[-–](?=\\s*[가-힣A-Za-z]))\\s*([^\\d\\s].*)$');
   const EN_KEYS = { 1: 'IDENTIF', 2: 'HAZARD', 3: 'COMPOSIT', 4: 'FIRST', 5: 'FIRE', 6: 'ACCIDENT|RELEASE', 7: 'HANDLING', 8: 'EXPOSURE', 9: 'PHYSICAL', 10: 'STABIL', 11: 'TOXIC', 12: 'ECOLOG', 13: 'DISPOS', 14: 'TRANSPORT', 15: 'REGULAT', 16: 'OTHER' };
   const SEC_KEYS = { 1: '화학제품|회사에', 2: '유해|위험', 3: '구성|성분', 4: '응급|조치', 5: '폭발|화재|소화', 6: '누출|유출', 7: '취급|저장', 8: '노출|보호구', 9: '물리|화학적', 10: '안정|반응', 11: '독성', 12: '환경', 13: '폐기', 14: '운송', 15: '법적|규제', 16: '참고|기타' };
   const MARK_S = '^\\s*(?:[-–—•·ㆍ○◎●■□▪※*▶]+|[①-⑳⑴-⒇]|\\(?\\d{1,2}\\)|\\d{1,2}\\.\\d{1,2}\\.?|[가-하a-z]\\s*[.)])\\s*';
   const MARK = R(MARK_S);
   const markSub = t => t.replace(MARK, '');
   const SUBKW_SRC = {
-    4: [['눈에\\s*들어갔을\\s*때|눈\\s*접촉|눈에\\s*접촉|안구\\s*접촉|눈\\s*(?=[:：])|(?:화학물질이\\s*)?눈에\\s*들어간\\s*경우(?=\\s*[:：]?\\s*$)', '눈'],
-      ['피부에\\s*접촉했을\\s*때|피부\\s*접촉|피부에\\s*접촉|피부\\s*(?=[:：])|(?:화학물질이\\s*)?피부에\\s*(?:닿은|묻은|접촉한)\\s*경우(?=\\s*[:：]?\\s*$)', '피부'],
-      ['흡입했을\\s*때|흡입\\s*시|흡입\\s*(?=[:：])|호흡기\\s*(?=[:：])|흡입(?:한|하였을|했을)\\s*경우(?=\\s*[:：]?\\s*$)', '흡입'],
+    4: [['눈에\\s*들어\\s*갔을\\s*때|눈\\s*접촉|눈에\\s*접촉|안구\\s*접촉|눈\\s*(?=[:：])|(?:화학물질이\\s*)?눈에\\s*들어간\\s*경우(?=\\s*[:：]?\\s*$)', '눈'],
+      ['피부에\\s*접촉\\s*했을\\s*때|피부\\s*접촉|피부에\\s*접촉|피부\\s*(?=[:：])|(?:화학물질이\\s*)?피부에\\s*(?:닿은|묻은|접촉한)\\s*경우(?=\\s*[:：]?\\s*$)', '피부'],
+      ['흡입\\s*했을\\s*때|흡입\\s*시|흡입\\s*(?=[:：])|호흡기\\s*(?=[:：])|흡입(?:한|하였을|했을)\\s*경우(?=\\s*[:：]?\\s*$)', '흡입'],
       ['먹었을\\s*때|삼켰을\\s*때|섭취\\s*시|섭취\\s*(?=[:：])|경구\\s*(?=[:：])|삼켰을\\s*경우|(?:삼킨|먹은|섭취한|삼켰을)\\s*경우(?=\\s*[:：]?\\s*$)', '섭취'],
       ['기타\\s*의사|의사의\\s*주의\\s*사항|급성\\s*및\\s*지연성(?:의)?\\s*가장\\s*중요한\\s*증상|즉각적인\\s*의료\\s*조치\\s*및\\s*특별\\s*치료', '의사']],
     5: [['적절한\\s*\\(?\\s*및?\\s*부적절한\\s*\\)?\\s*소화제|적절한.{0,10}소화제', '소화제'], ['화학물질(?:로부터\\s*생기는|에서\\s*기인하는)\\s*특정\\s*유해성|특정\\s*유해성', '특정유해성'],
@@ -260,7 +260,7 @@ main{max-width:1200px;padding-left:24px;padding-right:24px;box-sizing:border-box
     8: [['화학물질의\\s*노출기준', '노출기준'], ['적절한\\s*공학적\\s*관리', '공학'], ['개인\\s*보호구|개인\\s*보호\\s*장비|개인\\s*보호\\s*조치', '보호구']],
   };
   const SUBKW = {};
-  for (const n in SUBKW_SRC) SUBKW[n] = SUBKW_SRC[n].map(([p, name]) => [R('^\\s*(?:(?:\\d{1,2}\\.\\d{1,2}\\.?|[가-하a-z]\\s*[.．)]|\\(\\d{1,2}\\))\\s*)?(' + p + ')\\s*(.*)$'), name]);
+  for (const n in SUBKW_SRC) SUBKW[n] = SUBKW_SRC[n].map(([p, name]) => [R('^\\s*(?:(?:\\d{1,2}\\.\\d{1,2}\\.?|[가-하a-z]\\s*[.．)]|\\(\\d{1,2}\\)|\\d{1,2}\\s*[)）]|[①-⑩])\\s*)?(' + p + ')\\s*(.*)$'), name]);
   const CODE = R('^\\(?\\s*([HP]\\d{3}[A-Za-z]?(?:\\s*\\+\\s*[HP]?\\d{3}[A-Za-z]?)*)\\s*\\)?\\s*[:：.\\-–]?\\s*(.*)$');
   const PAGEPAT = /^(?:Page|페이지|PAGE)\s*[:：]?\s*\d+|^\d+\s*\/\s*\d+$|^-\s*\d+\s*-$|^\d+\s*$/i;
   const TERM = /(?:[.。!?]|시오|하라|할 것|할것|있음|없음|함|음|됨|임|것|다|요)\s*\.?\s*$/;
@@ -1030,7 +1030,7 @@ async function loadPdfjs() {
 }
 async function readPages(bytes, forceOCR) {
   const lib = await loadPdfjs();
-  const doc = await lib.getDocument({ data: bytes, cMapUrl: 'https://cmaps.local/', cMapPacked: true, useWorkerFetch: false, isEvalSupported: false }).promise;
+  const doc = await lib.getDocument({ data: bytes, cMapUrl: 'https://cmaps.local/', cMapPacked: true, wasmUrl: new URL('lib/pdfjs-wasm/', location.href).href, useWorkerFetch: false, isEvalSupported: false }).promise;
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const pg = await doc.getPage(i); const vp = pg.getViewport({ scale: 1 }); const tc = await pg.getTextContent();
@@ -1114,7 +1114,7 @@ async function openPdf(bytes, name, imgs) {
   try {
     let pages = imgs ? await readImagePages(imgs) : await readPages(bytes.slice());
     if (!pages.ocr && window.NariOCR) {   // 글자층은 있는데 내용을 못 찾으면(글자가 깨진 PDF) 글자 인식으로 다시 읽기
-      const B = C.analyze(pages, D, () => []);
+      const B = C.analyze(pages, D, null);
       if (!B.info.product && !B.sec2.H.length && !B.sec2.P.length) pages = await readPages(bytes.slice(), true);
     }
     OCRMODE = !!pages.ocr;
