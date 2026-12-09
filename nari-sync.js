@@ -18,7 +18,7 @@
       } catch (e) {}
       for (var i = 0; i < N.listeners.length; i++) try { N.listeners[i](id); } catch (e) {}
     },
-    skipKey: function (k) { return /^__nari|^__mock|^firebase|firebase:/i.test(k) || k === 'sos_me'; }
+    skipKey: function (k) { return /^guest:|^__nari|^__mock|^firebase|firebase:/i.test(k) || k === 'sos_me'; }
   };
 
   /* 1) localStorage 변경 감지 */
