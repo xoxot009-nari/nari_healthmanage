@@ -80,26 +80,271 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 
 </style><style>.nari-wordmark{font-family:Georgia,serif;font-size:30px;font-style:italic;color:#0a6f94;line-height:1.25;margin-bottom:8px} .sitehd .brand{line-height:1.15} .sitehd .brand small{display:block;font-family:Georgia,serif;font-style:italic;font-size:15px;color:#0a6f94;font-weight:400;letter-spacing:normal;margin-bottom:3px}</style></head><body>
 <style>
-.home{max-width:1200px;margin:0 auto;padding:48px 24px 40px;display:flex;flex-direction:column;gap:28px}
-.home h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.02em;color:#111827}
-.home .sub{margin:6px 0 0;font-family:Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:1.4px;color:#6b7280}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-a.mc{text-decoration:none;color:#111827;display:flex;flex-direction:column;gap:14px;padding:24px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;transition:border-color .15s, box-shadow .15s}
-a.mc:hover{border-color:#0a6f94;box-shadow:0 4px 14px rgba(17,24,39,.06)}
-a.mc:focus-visible{outline:3px solid #0a6f94;outline-offset:2px}
-.mc .ic{width:48px;height:48px;border-radius:50%;background:#e6f4f9;display:flex;align-items:center;justify-content:center}
-.mc h2{margin:0;font-size:18px;font-weight:700}
-.mc p{margin:0;font-size:14px;line-height:1.65;color:#4b5563}
-.mc .go{margin-top:auto;font-size:14px;font-weight:700;color:#0a6f94}
-.home .note{margin:0}
-@media(max-width:1060px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.cards{grid-template-columns:1fr}.home{padding-top:28px}.home h1{font-size:28px}}
+body{background:#f4f7f9}
+.dash{max-width:1200px;margin:0 auto;padding:28px 24px 48px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.top .meta{font-size:14px;color:#4b5563}
+.top h1{margin:6px 0 0;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid #d1d5db;background:#fff;color:#111827}
+.btn.pri{background:#0a6f94;border-color:#0a6f94;color:#fff}
+.btn:hover{filter:brightness(.96)}
+.wx{background:#0b4a63;color:#fff;border-radius:16px;padding:20px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.wx .t{display:flex;align-items:center;gap:14px}
+.wx .l{font-size:13px;opacity:.85}
+.wx .v{font-size:30px;font-weight:800;line-height:1.2}
+.wx .v small{font-size:17px;font-weight:500}
+.stage{padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px;background:#d9eef6;color:#0b4a63}
+.stage.warn{background:#fff3cd;color:#7a4b00}
+.stage.bad{background:#fde2df;color:#9b1c1c}
+.wx .tip{flex:1 1 300px;font-size:15px;line-height:1.6}
+.wx a{color:#fff;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.55);padding:10px 14px;border-radius:8px;text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+a.kpi{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px 20px;color:#111827;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+a.kpi:hover,a.ql:hover{border-color:#0a6f94;box-shadow:0 4px 14px rgba(17,24,39,.06)}
+.kpi .k{font-size:14px;color:#4b5563;font-weight:500}
+.kpi .n{font-size:34px;font-weight:800;color:#0a6f94;line-height:1.2}
+.kpi .n small{font-size:16px;color:#4b5563;font-weight:500}
+.kpi .s{font-size:13px;color:#4b5563}
+.kpi .s.alert{color:#b45309;font-weight:700}
+.two{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.panel{background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px 22px}
+.panel h2{margin:0 0 10px;font-size:18px;font-weight:800}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #e5e7eb}
+.todo li:last-child{border-bottom:0}
+.todo a{flex:1 1 240px;font-size:15px;color:#111827;text-decoration:none}
+.todo a:hover{color:#0a6f94;text-decoration:underline}
+.todo .d{font-size:13px;color:#4b5563}
+.todo .d.late{color:#9b1c1c;font-weight:700}
+.tag{padding:3px 8px;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
+.tg-af{background:#fde8e8;color:#9b1c1c}.tg-vu{background:#f3e8ff;color:#6b21a8}.tg-ms{background:#fff3cd;color:#7a4b00}.tg-ri{background:#eef0f3;color:#374151}.tg-he{background:#e6f4f9;color:#0a6f94}
+.empty{font-size:15px;color:#4b5563;padding:8px 0}
+.sos{background:#fff5e6;border:1px solid #f5d0a0}
+.sos h2{color:#7a3e00}.sos p{margin:0;font-size:15px;color:#4b3200;line-height:1.6}
+.sos a{display:inline-block;margin-top:10px;font-weight:700;font-size:14px;color:#7a3e00}
+.rec{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.rec div{display:flex;justify-content:space-between;gap:8px}
+.rec span:last-child{color:#4b5563;white-space:nowrap}
+.ql-wrap h2{margin:4px 0 12px;font-size:18px;font-weight:800}
+.qls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+a.ql{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:16px;color:#111827;font-weight:700;font-size:15px;text-decoration:none;min-height:44px}
+a.ql span{display:block;font-size:12px;color:#4b5563;font-weight:400;margin-top:4px}
+a:focus-visible{outline:3px solid #0a6f94;outline-offset:2px}
+.foot{margin:0;font-size:12px;color:#4b5563;line-height:1.6}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.qls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.dash{padding:20px 14px 40px}.top h1{font-size:26px}.kpis{grid-template-columns:1fr 1fr}.qls{grid-template-columns:1fr 1fr}.kpi .n{font-size:28px}}
 </style>
-<header class="sitehd"><div class="in"><a class="brand" href="index.html"><small>Nari's</small>보건관리</a><nav aria-label="메뉴"><a href="health.html">보건일지</a><a href="edu.html">교육일지</a><a href="warning.html">경고표지</a><a href="msds.html">MSDS 대장</a><a href="aftercare.html">사후관리</a><a href="vuln.html">취약근로자</a><a href="risk.html">위험성평가</a><a href="weather.html">기상 모니터</a><a href="rules.html">보건기준</a><a href="sos-location.html">SOS 위치 확인</a></nav></div></header>
-<main class="home">
-  <div><div class="nari-wordmark">Nari's</div><h1>보건관리</h1><p class="sub">CONSTRUCTION HEALTH MANAGEMENT</p></div>
-  <div class="cards"><a class="mc" href="health.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><h2>보건일지</h2><p>날짜·현장 날씨·온열·한랭 단계가 자동으로 들어가고, 혈압·교육·점검 내용을 골라 보건업무일지를 인쇄합니다.</p><span class="go">열기 →</span></a><a class="mc" href="edu.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4V4z"/><path d="M8 9h6"/><path d="M8 13h6"/></svg></span><h2>MSDS 교육일지</h2><p>MSDS PDF를 올리면 법정 교육내용·GHS 그림문자·보호구가 채워진 교육일지(사진대지 포함)를 만듭니다.</p><span class="go">열기 →</span></a><a class="mc" href="warning.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span><h2>관리요령 · 경고표지</h2><p>MSDS PDF로 화학물질 관리요령과 경고표지(외국어 포함)를 만들어 인쇄합니다.</p><span class="go">열기 →</span></a><a class="mc" href="msds.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h2>MSDS 관리대장</h2><p>MSDS PDF를 올리면 제품·구성성분·CAS·노출기준을 읽어 현장 양식의 MSDS 관리대장 엑셀을 만듭니다.</p><span class="go">열기 →</span></a><a class="mc" href="aftercare.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h2>건강상담 및 사후관리</h2><p>건강진단 결과지를 올리거나 입력하면 근로자별 사후관리 출력물(A4)을 만들어 인쇄합니다.</p><span class="go">열기 →</span></a><a class="mc" href="vuln.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 8v5M17 16h.01"/></svg></span><h2>취약근로자 관리대장</h2><p>고령근로자(만 60세 이상)·혈압 기준으로 취약근로자를 분류하고, 채용 필수 서류 확인·관리대장·건강상담일지를 관리합니다.</p><span class="go">열기 →</span></a><a class="mc" href="risk.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h2>보건 위험성평가</h2><p>공종별 보건 유해요인과 화학물질을 골라 상·중·하로 평가하고, 현장 양식 그대로 엑셀로 내보냅니다.</p><span class="go">열기 →</span></a><a class="mc" href="weather.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 10v7"/></svg></span><h2>현장 기상 모니터</h2><p>현장 위치의 체감온도·한랭·미세먼지 예보와 지난 기록을 보고, 현장 측정값을 기록합니다.</p><span class="go">열기 →</span></a><a class="mc" href="rules.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg></span><h2>보건기준 핵심정리</h2><p>산업안전보건기준에 관한 규칙 중 건설현장에 자주 쓰는 보건 조문을 검색하고 원문으로 바로 갑니다.</p><span class="go">열기 →</span></a><a class="mc" href="sos-location.html"><span class="ic"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0a6f94" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h2>SOS 위치 확인</h2><p>위급상황 시 근로자의 위치를 확인할 수 있도록 위치 전송 링크와 QR코드를 생성합니다.</p><span class="go">열기 →</span></a></div>
-  <p class="note">입력한 내용과 올린 파일은 이 기기의 브라우저 안에서만 처리·저장되며 외부로 전송되지 않습니다. 보건일지·현장 기상 모니터는 날씨 조회를 위해 현장 좌표만 날씨 서비스로, 주소 검색 때는 검색어만 지도 서비스(OpenStreetMap)로 보냅니다.</p>
+<header class="sitehd"><div class="in"><a class="brand" href="index.html"><small>Nari's</small>보건관리</a><nav aria-label="메뉴"><a href="index.html" class="on" aria-current="page">대시보드</a><a href="health.html">보건일지</a><a href="edu.html">교육일지</a><a href="warning.html">경고표지</a><a href="msds.html">MSDS 대장</a><a href="aftercare.html">사후관리</a><a href="vuln.html">취약근로자</a><a href="risk.html">위험성평가</a><a href="weather.html">기상 모니터</a><a href="rules.html">보건기준</a><a href="sos-location.html">SOS 위치 확인</a></nav></div></header>
+<main class="dash">
+
+<section class="top">
+  <div><div class="meta" id="today"></div><h1>오늘의 보건 현황</h1></div>
+  <div class="acts"><a class="btn pri" href="health.html">+ 오늘 보건일지 쓰기</a><a class="btn" href="msds.html">MSDS 올리기</a></div>
+</section>
+
+<section class="wx" aria-label="현장 기상">
+  <div class="t">
+    <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"></path></svg>
+    <div><div class="l" id="wxL">현장 기온 · 체감</div><div class="v" id="wxV">불러오는 중…</div></div>
+  </div>
+  <div class="stage" id="wxStage">-</div>
+  <div class="tip" id="wxTip">현장 날씨를 불러오고 있어요.</div>
+  <a href="weather.html">기상 모니터 →</a>
+</section>
+
+<section class="kpis" aria-label="주요 지표">
+  <a class="kpi" href="aftercare.html"><span class="k">사후관리 대상자</span><span class="n" id="kAf">-</span><span class="s" id="kAfS"></span></a>
+  <a class="kpi" href="vuln.html"><span class="k">취약근로자</span><span class="n" id="kVu">-</span><span class="s" id="kVuS"></span></a>
+  <a class="kpi" href="msds.html"><span class="k">MSDS 등록 제품</span><span class="n" id="kMs">-</span><span class="s" id="kMsS"></span></a>
+  <a class="kpi" href="health.html"><span class="k">작성 중인 보건일지</span><span class="n" id="kHe">-</span><span class="s" id="kHeS"></span></a>
+</section>
+
+<section class="two">
+  <div class="panel" style="flex:999 1 560px;min-width:0">
+    <h2>오늘 할 일</h2>
+    <ul class="todo" id="todo"></ul>
+  </div>
+  <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px">
+    <div class="panel sos">
+      <h2>SOS 위치 확인</h2>
+      <p>응급 상황에서 근로자가 보낸 위치를 지도로 확인해요.</p>
+      <a href="sos-location.html">SOS 위치 확인 →</a>
+    </div>
+    <div class="panel">
+      <h2>최근 사후관리 상담</h2>
+      <div class="rec" id="recent"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ql-wrap" aria-label="바로가기">
+  <h2>바로가기</h2>
+  <div class="qls">
+    <a class="ql" href="health.html">보건일지<span>매일 업무 기록</span></a>
+    <a class="ql" href="edu.html">교육일지<span>MSDS 교육 기록</span></a>
+    <a class="ql" href="warning.html">경고표지<span>관리요령·표지 인쇄</span></a>
+    <a class="ql" href="msds.html">MSDS 대장<span>물질 목록·엑셀</span></a>
+    <a class="ql" href="aftercare.html">사후관리<span>검진 결과·상담</span></a>
+    <a class="ql" href="vuln.html">취약근로자<span>고령·혈압 관리</span></a>
+    <a class="ql" href="risk.html">위험성평가<span>보건 위험요인</span></a>
+    <a class="ql" href="weather.html">기상 모니터<span>폭염·한파 단계</span></a>
+    <a class="ql" href="rules.html">보건기준<span>법령 핵심정리</span></a>
+    <a class="ql" href="sos-location.html">SOS 위치 확인<span>응급 위치 지도</span></a>
+  </div>
+</section>
+
+<p class="foot">숫자와 할 일은 각 메뉴에 저장된 기록으로 자동 계산됩니다. 날씨는 현장 좌표로 Open-Meteo 예보를 불러온 값이라 기상청 발표·현장 실측과 다를 수 있습니다.</p>
 </main>
 
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rd = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  const addDays = (d, n) => new Date(new Date(d + 'T00:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
+  const in7 = addDays(today, 7);
+  const md = d => d ? (+d.slice(5, 7)) + '/' + (+d.slice(8, 10)) : '';
+  const validD = d => /^\d{4}-\d{2}-\d{2}$/.test(String(d || ''));
+  const todos = [];
+  const addTodo = (tag, cls, text, href, date, prio) => todos.push({ tag, cls, text, href, date: date || '', prio: prio || 5 });
+
+  /* 날짜 · 현장 */
+  const site = Object.assign({ site_name: '평택동부고속화도로 민간투자사업 1공구', lat: 37.04, lon: 127.08 }, rd('hl_health_store', {}).site || {}, rd('hl_site', {}) || {});
+  const dow = '일월화수목금토'[new Date(today + 'T00:00:00Z').getUTCDay()];
+  $('today').textContent = `${today.slice(0, 4)}년 ${+today.slice(5, 7)}월 ${+today.slice(8, 10)}일 (${dow}) · ${site.site_name || ''}`;
+
+  /* 사후관리 */
+  try {
+    const hist = rd('nari_aftercare_preview_v5_history', []).filter(h => h && h.state && typeof h.id === 'string' && !h.id.startsWith('sample-v5-'));
+    const latest = new Map();
+    for (const h of hist) {
+      const s = h.state, key = (s.name || '').trim() + '|' + (s.birth || '');
+      if (!(s.name || '').trim()) continue;
+      const cur = latest.get(key);
+      if (!cur || (s.date || '') > (cur.state.date || '') || ((s.date || '') === (cur.state.date || '') && (h.savedAt || '') > (cur.savedAt || ''))) latest.set(key, h);
+    }
+    const open = [...latest.values()].filter(h => h.state.status !== '조치완료');
+    let week = 0;
+    for (const h of open) {
+      const s = h.state;
+      if (validD(s.revisit) && s.revisit <= in7) { week++; addTodo('사후관리', 'tg-af', `재상담: ${s.name}${s.status && s.status !== '미지정' ? ' (' + s.status + ')' : ''}`, 'aftercare.html', s.revisit, 1); }
+      if (validD(s.followDate) && s.followDate <= in7) addTodo('사후관리', 'tg-af', `추적검사: ${s.name}${s.followItem ? ' — ' + s.followItem : ''}`, 'aftercare.html', s.followDate, 1);
+    }
+    $('kAf').innerHTML = `${open.length}<small> 명</small>`;
+    $('kAfS').textContent = week ? `7일 안 재상담 ${week}명` : (latest.size ? `상담 기록 ${latest.size}명 · 조치완료 ${latest.size - open.length}명` : '상담 기록 없음');
+    if (week) $('kAfS').classList.add('alert');
+    const recent = [...hist].sort((a, b) => ((b.state.date || '') + (b.savedAt || '')).localeCompare((a.state.date || '') + (a.savedAt || ''))).slice(0, 4);
+    $('recent').innerHTML = recent.length
+      ? recent.map(h => `<div><span>${esc(md(h.state.date))} ${esc(h.state.name)}${h.state.company ? ' · ' + esc(h.state.company) : ''}</span><span>${esc(h.state.status && h.state.status !== '미지정' ? h.state.status : '저장됨')}</span></div>`).join('')
+      : '<div class="empty">아직 저장된 상담이 없어요.</div>';
+  } catch (e) { $('kAf').textContent = '-'; $('recent').innerHTML = '<div class="empty">기록을 읽지 못했어요.</div>'; }
+
+  /* 취약근로자 (vuln.html 판정과 같은 기준) */
+  try {
+    const CF = Object.assign({ hiS: 150, hiD: 100, loS: 90, loD: 60, old: 60 }, rd('hl_vw_cfg', {}));
+    const W = rd('vw_workers', []);
+    const ageOf = w => { if (w.birth) { let a = +today.slice(0, 4) - +w.birth.slice(0, 4); if (today.slice(5) < w.birth.slice(5)) a--; return a; } return w.age === '' || w.age == null ? null : +w.age; };
+    let vul = 0, old = 0, bpN = 0, hold = 0;
+    for (const w of W) {
+      if (w.end && w.end < today) continue;
+      const age = ageOf(w), S = w.bpS === '' || w.bpS == null ? null : +w.bpS, D = w.bpD === '' || w.bpD == null ? null : +w.bpD, has = v => v != null && !isNaN(v);
+      const bpOut = (has(S) && (S >= CF.hiS || S <= CF.loS)) || (has(D) && (D >= CF.hiD || D <= CF.loD));
+      const isOld = age != null && age >= CF.old, isBp = bpOut && !!w.bpRe;
+      const d = w.doc || {}, c = w.bpc || {};
+      const miss = [...(isOld ? [!d.op && '의사소견서', !d.gen && '일반검진 결과지', !d.cv && '뇌심혈관 평가', !d.reason && '채용사유서'] : []), ...(isBp ? [!c.op && '의사소견서', !c.meas && '혈압측정 동의', !c.agree && '관리대상 동의'] : [])].filter(Boolean);
+      if (isOld || isBp) vul++;
+      if (isOld) old++;
+      if (isBp) bpN++;
+      if (bpOut && !w.bpRe) { hold++; addTodo('취약근로자', 'tg-vu', `혈압 재측정: ${w.name || '(이름 없음)'}${w.company ? ' · ' + w.company : ''}`, 'vuln.html', '', 2); }
+      else if (miss.length) { hold++; addTodo('취약근로자', 'tg-vu', `서류 받기: ${w.name || '(이름 없음)'} — ${[...new Set(miss)].join(', ')}`, 'vuln.html', '', 3); }
+    }
+    $('kVu').innerHTML = `${vul}<small> 명</small>`;
+    $('kVuS').textContent = W.length ? `고령 ${old} · 혈압 ${bpN}${hold ? ` · 채용 보류 ${hold}` : ''}` : '등록된 근로자 없음';
+    if (hold) $('kVuS').classList.add('alert');
+  } catch (e) {}
+
+  /* MSDS */
+  try {
+    const REG = rd('msds_reg', []);
+    const sp = REG.filter(p => (p.comps || []).some(c => c.s)).length;
+    const oldM = REG.filter(p => p.rev && (Date.now() - new Date(p.rev)) / 31557600000 > 5);
+    const bad = REG.filter(p => p.error);
+    $('kMs').innerHTML = `${REG.length}<small> 건</small>`;
+    const sub = [sp && `특별관리물질 포함 ${sp}건`, oldM.length && `5년 넘은 MSDS ${oldM.length}건`].filter(Boolean);
+    $('kMsS').textContent = sub.length ? sub.join(' · ') : (REG.length ? '확인할 항목 없음' : '등록된 MSDS 없음');
+    if (oldM.length) $('kMsS').classList.add('alert');
+    if (bad.length) addTodo('MSDS', 'tg-ms', `MSDS 다시 확인 (읽기 실패 ${bad.length}건): ${bad.slice(0, 3).map(p => p.product || p.file).join(', ')}${bad.length > 3 ? ' 외' : ''}`, 'msds.html', '', 3);
+    if (oldM.length) addTodo('MSDS', 'tg-ms', `최신 MSDS 요청 (5년 경과 ${oldM.length}건): ${oldM.slice(0, 3).map(p => p.product || p.file).join(', ')}${oldM.length > 3 ? ' 외' : ''}`, 'msds.html', '', 4);
+  } catch (e) {}
+
+  /* 보건일지 (작성 중인 내용) */
+  try {
+    const F = rd('hl_health_draft', {});
+    const hN = (F.health || []).filter(r => String(r.nm || '').trim() || String(r.bp || '').trim()).length;
+    const eN = (F.edu || []).filter(r => String(r.ty || '').trim()).length;
+    $('kHe').innerHTML = `${hN}<small> 명 측정</small>`;
+    $('kHeS').textContent = `교육 ${eN}건` + (F.day && F.day !== today ? ` · ${md(F.day)} 작성분` : '');
+    if (!hN && !eN) addTodo('보건일지', 'tg-he', '오늘 보건일지 작성 (혈압 측정·교육·점검 기록)', 'health.html', today, 4);
+  } catch (e) {}
+
+  /* 위험성평가 */
+  try {
+    const DOC = rd('risk_doc', null);
+    if (!DOC || !(DOC.rows || []).length) addTodo('위험성평가', 'tg-ri', '보건 위험성평가 작성 (아직 항목 없음)', 'risk.html', '', 6);
+    else if (validD(DOC.meta && DOC.meta.date) && DOC.meta.date <= addDays(today, -365)) addTodo('위험성평가', 'tg-ri', `정기 위험성평가 재검토 (마지막 ${DOC.meta.date})`, 'risk.html', '', 5);
+  } catch (e) {}
+
+  /* 할 일 그리기 */
+  todos.sort((a, b) => a.prio - b.prio || (a.date || '9').localeCompare(b.date || '9'));
+  const MAX = 8, shown = todos.slice(0, MAX);
+  $('todo').innerHTML = shown.length
+    ? shown.map(t => {
+        const late = t.date && t.date < today, lbl = !t.date ? '' : t.date === today ? '오늘' : late ? `${md(t.date)} 지남` : md(t.date);
+        return `<li><span class="tag ${t.cls}">${esc(t.tag)}</span><a href="${t.href}">${esc(t.text)}</a><span class="d ${late ? 'late' : ''}">${esc(lbl)}</span></li>`;
+      }).join('') + (todos.length > MAX ? `<li><span class="d">외 ${todos.length - MAX}건 — 각 메뉴에서 확인하세요</span></li>` : '')
+    : '<li class="empty">급한 할 일이 없어요.</li>';
+
+  /* 날씨 (보건일지와 같은 기준: 폭염=작업시간대 체감 최고, 한파=최저기온) */
+  const heatStage = f => f == null ? '' : f >= 38 ? '위험' : f >= 35 ? '경고' : f >= 33 ? '주의' : f >= 31 ? '관심' : '';
+  const coldStage = t => t == null ? '' : t <= -20 ? '위험' : t <= -15 ? '경고' : t <= -12 ? '주의' : t <= -9 ? '관심' : '';
+  const feelSummer = (t, rh) => { const tw = t * Math.atan(0.151977 * Math.sqrt(rh + 8.313659)) + Math.atan(t + rh) - Math.atan(rh - 1.67633) + 0.00391838 * rh ** 1.5 * Math.atan(0.023101 * rh) - 4.686035; return -0.2442 + 0.55399 * tw + 0.45535 * t - 0.0022 * tw ** 2 + 0.00278 * tw * t + 3.0; };
+  const feelWinter = (t, v) => (t > 10 || v < 4.8) ? t : 13.12 + 0.6215 * t - 11.37 * v ** 0.16 + 0.3965 * t * v ** 0.16;
+  const TIP = {
+    heat: { 관심: '물·그늘·휴식 제공, 폭염정보 공유', 주의: '2시간마다 20분 이상 휴식, 작업시간 조정·옥외작업 단축 검토', 경고: '14~17시 옥외작업 중지 권고, 근로자 건강상태 확인', 위험: '긴급조치 작업 외 옥외작업 중지' },
+    cold: { 관심: '따뜻한 옷·물·쉼터 제공, 한랭질환 예방교육', 주의: '한랭질환 취약자·중작업자 관리, 2인1조 상호관찰', 경고: '아침(03~09시) 작업시간 조정·옥외작업 최소화', 위험: '옥외작업 중지 검토, 응급조치 체계 점검' }
+  };
+  const r1 = x => Math.round(x * 10) / 10;
+  (async () => {
+    try {
+      const q = new URLSearchParams({ latitude: site.lat, longitude: site.lon, timezone: 'Asia/Seoul', hourly: 'temperature_2m,relative_humidity_2m,wind_speed_10m', current: 'temperature_2m,relative_humidity_2m,wind_speed_10m', start_date: today, end_date: today });
+      const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch('https://api.open-meteo.com/v1/forecast?' + q.toString().replace(/%2C/g, ','), { signal: ctl.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const w = await r.json(), hr = w.hourly || {}, cur = w.current || {};
+      const m = +today.slice(5, 7), summer = m >= 5 && m <= 9, winter = [11, 12, 1, 2, 3].includes(m);
+      const temps = (hr.temperature_2m || []).filter(v => v != null);
+      const tmin = temps.length ? r1(Math.min(...temps)) : null, tmax = temps.length ? r1(Math.max(...temps)) : null;
+      let fmax = null;
+      (hr.time || []).forEach((t, i) => { const h = +String(t).slice(11, 13), ta = hr.temperature_2m[i], rh = hr.relative_humidity_2m[i]; if (h >= 6 && h <= 18 && ta != null && rh != null) { const f = feelSummer(ta, rh); if (fmax == null || f > fmax) fmax = f; } });
+      fmax = fmax == null ? null : r1(fmax);
+      const t = cur.temperature_2m, rh = cur.relative_humidity_2m, ws = cur.wind_speed_10m;
+      const feelNow = t == null ? null : r1(summer ? feelSummer(t, rh ?? 50) : feelWinter(t, ws ?? 0));
+      const hs = (summer || (fmax ?? 0) >= 31) ? heatStage(fmax) : '', cs = (winter || (tmin ?? 99) <= -9) ? coldStage(tmin) : '';
+      $('wxV').innerHTML = t == null ? '-' : `${Math.round(t)}°<small> / 체감 ${Math.round(feelNow)}°</small>`;
+      $('wxL').textContent = `현재 기온 · 체감 (오늘 ${tmin ?? '-'}° ~ ${tmax ?? '-'}°)`;
+      const st = $('wxStage');
+      if (hs) { st.textContent = `폭염 ${hs} 단계`; st.className = 'stage ' + (hs === '관심' ? 'warn' : 'bad'); $('wxTip').textContent = TIP.heat[hs] + ` (작업시간 체감 최고 ${fmax}℃)`; }
+      else if (cs) { st.textContent = `한파 ${cs} 단계`; st.className = 'stage ' + (cs === '관심' ? 'warn' : 'bad'); $('wxTip').textContent = TIP.cold[cs] + ` (최저 ${tmin}℃)`; }
+      else { st.textContent = summer ? '폭염 단계 해당 없음' : winter ? '한파 단계 해당 없음' : '온열·한랭 단계 해당 없음'; st.className = 'stage'; $('wxTip').textContent = winter ? '따뜻한 물·쉼터 준비, 아침 작업 전 고령·고혈압 근로자 상태 확인' : summer ? '물·그늘·휴식 준비, 오후 작업 전 근로자 상태 확인' : '오늘은 온열·한랭 단계에 해당하지 않아요.'; }
+    } catch (e) {
+      $('wxV').textContent = '날씨를 불러오지 못했어요'; $('wxV').style.fontSize = '20px';
+      $('wxStage').style.display = 'none';
+      $('wxTip').textContent = '인터넷 연결을 확인하거나 기상 모니터에서 다시 확인하세요.';
+    }
+  })();
+})();
+</script>
 </body></html>
