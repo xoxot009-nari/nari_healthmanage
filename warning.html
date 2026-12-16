@@ -200,7 +200,7 @@ label.f input:focus{outline-color:#0a6f94;border-color:#0a6f94}
 .busy{color:#111827}
 main{max-width:1200px;padding-left:24px;padding-right:24px;box-sizing:border-box}
 </style><style id="homebtn-css">.homebtn{position:fixed;top:10px;right:16px;z-index:9999;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#0d3d33;border:1.5px solid #0d3d33;border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);font-family:inherit;line-height:1.2}.homebtn:hover{background:#0d3d33;color:#fff}@media print{.homebtn{display:none!important}}</style></head><body>
-<header class="sitehd"><div class="in"><a class="brand" href="index.html">보건관리 페이지</a><nav aria-label="메뉴"><a href="index.html">대시보드</a><a href="health.html">보건일지</a><a href="edu.html">교육일지</a><a href="warning.html" class="on" aria-current="page">경고표지</a><a href="msds.html">MSDS 대장</a><a href="aftercare.html">사후관리</a><a href="cardio.html">뇌심혈관 평가</a><a href="vuln.html">취약근로자</a><a href="risk.html">위험성평가</a><a href="weather.html">기상 모니터</a><a href="rules.html">보건기준</a><a href="sos-location.html">SOS 위치 확인</a></nav></div></header><div class="ptitle"><h1>관리요령 · 경고표지</h1><p>MSDS PDF로 관리요령과 경고표지를 만들어 인쇄</p></div>
+<header class="sitehd"><div class="in"><a class="brand" href="index.html">보건관리 페이지</a><nav aria-label="메뉴"><a href="index.html">대시보드</a><a href="health.html">보건일지</a><a href="edu.html">교육일지</a><a href="warning.html" class="on" aria-current="page">경고표지</a><a href="msds.html">MSDS 대장</a><a href="aftercare.html">사후관리</a><a href="vuln.html">취약근로자</a><a href="risk.html">위험성평가</a><a href="weather.html">기상 모니터</a><a href="rules.html">보건기준</a><a href="sos-location.html">SOS 위치 확인</a></nav></div></header><div class="ptitle"><h1>관리요령 · 경고표지</h1><p>MSDS PDF로 관리요령과 경고표지를 만들어 인쇄</p></div>
 <main>
   <section class="card">
     <h2>MSDS 올리기</h2>
@@ -715,58 +715,88 @@ main{max-width:1200px;padding-left:24px;padding-right:24px;box-sizing:border-box
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;color:#111;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;
  font-family:"Malgun Gothic","Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Segoe UI",Arial,sans-serif;font-size:10.5px;line-height:1.3}
-.doc{width:196mm;margin:0 auto;break-after:page;page-break-after:always}
+.doc{font-size:calc(10.5px*var(--fs,1));width:196mm;margin:0 auto;break-after:page;page-break-after:always}
 .doc:last-child{break-after:auto;page-break-after:auto}
 [lang=zh-CN]{font-family:"Microsoft YaHei","Noto Sans CJK SC","PingFang SC","SimSun",sans-serif}
 [lang=vi],[lang=ru],[lang=en]{font-family:"Segoe UI","Malgun Gothic","Noto Sans","Arial",sans-serif}
 [lang=si]{font-family:"Nirmala UI","Iskoola Pota","Noto Sans Sinhala","Noto Serif Sinhala",sans-serif}
 [lang=km]{font-family:"Khmer UI","Leelawadee UI","Noto Sans Khmer","DaunPenh","Khmer OS",sans-serif}
 [lang=th]{font-family:"Leelawadee UI","Leelawadee","Tahoma","Noto Sans Thai","Thonburi",sans-serif}
-.lg{font-weight:700;font-size:12px;margin:0 0 .5mm}
-h1{font-size:25px;text-align:center;margin:0 0 1.5mm;line-height:1.25}
-h1 small{display:block;font-size:14px;color:#24467a;font-weight:700}
+.lg{font-weight:700;font-size:calc(12px*var(--hs,1));margin:0 0 .5mm}
+h1{font-size:calc(25px*var(--hs,1));text-align:center;margin:0 0 1.5mm;line-height:1.25}
+h1 small{display:block;font-size:calc(14px*var(--hs,1));color:#24467a;font-weight:700}
 table{border-collapse:collapse;width:100%}
 th,td{border:1.5px solid #222;padding:1.6mm 2.2mm;vertical-align:middle}
-th{text-align:center;font-weight:700;font-size:12.5px;background:#fff}
-th.sub{font-size:11.5px;width:11%}
+th{text-align:center;font-weight:700;font-size:calc(12.5px*var(--fs,1));background:#fff}
+th.sub{font-size:calc(11.5px*var(--fs,1));width:11%}
 td.ic{text-align:center;width:18%}
 .it{break-inside:avoid;page-break-inside:avoid;margin:0 0 1.2mm}
 .k{color:#111}
-.g{font-size:12px}
-.f{color:#24467a;font-size:9px}
+.g{font-size:calc(12px*var(--fs,1))}
+.f{color:#24467a;font-size:calc(9px*var(--fs,1))}
 .pic{display:flex;flex-direction:column;align-items:center;gap:1mm}
 .pic img{display:block}
-.shead{font-weight:700;font-size:12.5px;margin:0 0 1mm}
-.foot{margin-top:2mm;font-size:11px}
-.disc{margin-top:1.5mm;font-size:8px;color:#444}
+.shead{font-weight:700;font-size:calc(12.5px*var(--fs,1));margin:0 0 1mm}
+.foot{margin-top:2mm;font-size:calc(11px*var(--fs,1))}
+.disc{margin-top:1.5mm;font-size:calc(8px*var(--fs,1));color:#444}
 .lab{border:3px solid #111;padding:4mm 4mm 3mm}
-.lt{text-align:center;font-weight:800;font-size:23px;line-height:1.25;margin:0 0 2.5mm}
-.lt small{display:block;font-size:11px;color:#24467a;font-weight:700}
-.pbox{border:3px solid #e03131;border-radius:9mm;text-align:center;font-weight:800;font-size:36px;line-height:1.2;padding:5mm 3mm;margin:0 0 4mm}
-.pbox small{display:block;font-size:12px;color:#24467a;font-weight:700}
+.lt{text-align:center;font-weight:800;font-size:calc(23px*var(--hs,1));line-height:1.25;margin:0 0 2.5mm}
+.lt small{display:block;font-size:calc(11px*var(--hs,1));color:#24467a;font-weight:700}
+.pbox{border:3px solid #e03131;border-radius:9mm;text-align:center;font-weight:800;font-size:calc(36px*var(--hs,1));line-height:1.2;padding:5mm 3mm;margin:0 0 4mm}
+.pbox small{display:block;font-size:calc(12px*var(--hs,1));color:#24467a;font-weight:700}
 .sigpics{display:flex;align-items:center;justify-content:space-between;margin:1mm 0 3mm}
 .pics{flex:1;display:flex;gap:1mm;align-items:center;justify-content:center}
-.sig{flex:none;color:#e03131;font-weight:800;font-size:38px;letter-spacing:3px;white-space:nowrap;text-align:center;line-height:1.1}
-.sig small{display:block;font-size:14px;letter-spacing:0}
-.banner{background:#e60012;color:#fff;font-weight:800;font-size:22px;text-align:center;padding:1.5mm;border-radius:2.5mm;margin:0 0 1.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.banner small{display:block;font-size:10px;font-weight:700}
-.lbl th{width:15%;font-size:14.5px}
-.lbl th.sub{width:10%;font-size:14.5px}
-.lbl .k{font-weight:700;font-size:14px}
+.sig{flex:none;color:#e03131;font-weight:800;font-size:calc(38px*var(--hs,1));letter-spacing:3px;white-space:nowrap;text-align:center;line-height:1.1}
+.sig small{display:block;font-size:calc(14px*var(--hs,1));letter-spacing:0}
+.banner{background:#e60012;color:#fff;font-weight:800;font-size:calc(22px*var(--hs,1));text-align:center;padding:1.5mm;border-radius:2.5mm;margin:0 0 1.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.banner small{display:block;font-size:calc(10px*var(--hs,1));font-weight:700}
+.lbl th{width:15%;font-size:calc(14.5px*var(--fs,1))}
+.lbl th.sub{width:10%;font-size:calc(14.5px*var(--fs,1))}
+.lbl .k{font-weight:700;font-size:calc(14px*var(--fs,1))}
 .lbl .it{margin:0 0 2.2mm}
-.lbl .f{font-size:10px}
+.lbl .f{font-size:calc(10px*var(--fs,1))}
 .supp{margin-top:3mm}
-.supp th,.supp td{background:#fff9c4;font-weight:700;font-size:14px;text-align:center}
-.supp td.v{background:#fff;font-size:15px}
+.supp th,.supp td{background:#fff9c4;font-weight:700;font-size:calc(14px*var(--fs,1));text-align:center}
+.supp td.v{background:#fff;font-size:calc(15px*var(--fs,1))}
 .ppe{display:block;margin:0 auto;max-width:100%;max-height:48mm}
 `;
   const FIT_JS = `<script>
-window.addEventListener('load',function(){
- var H=1045;
- document.querySelectorAll('.doc.fit').forEach(function(d){
-  var h=d.scrollHeight; if(h>H){d.style.zoom=Math.max(0.5,H/h);}
- });
-});
+/* A4 한 장에 맞추기: 넘치면 줄이고, 남으면 글자를 키움 (본문 최대 20pt = 26.67px) */
+(function(){
+ var H=1045, MAXPX=26.67;
+ function fit(){
+  document.querySelectorAll('.doc.fit').forEach(function(d){
+   var base=parseFloat(d.getAttribute('data-maxbase'))||12.5;
+   var maxFs=Math.max(1,MAXPX/base);
+   var set=function(f){d.style.setProperty('--fs',f);d.style.setProperty('--hs',1+(f-1)*0.35);};
+   var imgs=[].slice.call(d.querySelectorAll('.pics img'));
+   var tb=d.querySelector('table.lbl')||d.querySelector('table');
+   imgs.forEach(function(im){if(im.dataset.o==null)im.dataset.o=im.getAttribute('style')||'';im.setAttribute('style',im.dataset.o);});
+   if(tb)tb.style.height='';
+   d.style.zoom='';set(1);
+   var h=d.scrollHeight;
+   if(h>H){d.style.zoom=Math.max(0.5,H/h);return;}
+   set(maxFs);
+   if(d.scrollHeight>H){
+    var lo=1,hi=maxFs;
+    for(var i=0;i<16;i++){var m=(lo+hi)/2;set(m);if(d.scrollHeight<=H)lo=m;else hi=m;}
+    set(lo);
+   }
+   /* 글자가 최대(20pt)인데도 남으면: 그림문자를 키우고, 표 칸을 늘려 한 장을 채움 */
+   if(H-d.scrollHeight>8&&imgs.length){
+    var w0=imgs[0].getBoundingClientRect().width||1, n=imgs.length;
+    var smax=Math.max(1,Math.min(1.6,(560/n-6)/w0));
+    var size=function(s){imgs.forEach(function(im){im.style.width=(w0*s)+'px';im.style.height=(w0*s)+'px';});};
+    size(smax);
+    if(d.scrollHeight>H){var a=1,b2=smax;for(var j=0;j<12;j++){var c=(a+b2)/2;size(c);if(d.scrollHeight<=H)a=c;else b2=c;}size(a);}
+   }
+   var left=H-d.scrollHeight;
+   if(tb&&left>6){tb.style.height=(tb.getBoundingClientRect().height+left-4)+'px';if(d.scrollHeight>H)tb.style.height='';}
+  });
+ }
+ window.addEventListener('load',function(){fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);});
+ window.addEventListener('beforeprint',fit);
+})();
 <\/script>`;
   const img = (b64, style = '') => `<img src="data:image/png;base64,${b64}" style="${style}">`;
   function items(texts, D, lang, tag = '•') {
@@ -788,7 +818,7 @@ window.addEventListener('load',function(){
     let rowsFa = '';
     ['eye', 'skin', 'inhale', 'ingest'].forEach((k, i) => { const th = i === 0 ? `<th rowspan="4">${bi(D, 'first_aid', lang)}</th>` : ''; rowsFa += `<tr>${th}<th class="sub">${bi(D, k, lang)}</th><td colspan="2">${items(data[k], D, lang)}</td></tr>`; });
     const [foot, disc] = footDisc(D, lang);
-    return `<section class="doc fit">
+    return `<section class="doc fit" data-maxbase="12.5">
 <div class="lg">산업안전보건법 제114조 규정에 의거</div>
 <h1>${small(D.ui('g_title', 'ko'), fo(D, 'g_title', lang))}</h1>
 <table>
@@ -820,7 +850,7 @@ ${rowsFa}
     let rows = `<tr><th colspan="2">${bk('유해·위험문구', 'hstmt', D, lang)}</th><td>${block(data.H)}</td></tr>`;
     pg.forEach(([k, ko, its], i) => { const th = i === 0 ? `<th rowspan="${pg.length}">${bk('예방조치문구', 'precaut', D, lang)}</th>` : ''; rows += `<tr>${th}<th class="sub">${bk(ko, k, D, lang)}</th><td>${block(its)}</td></tr>`; });
     const [foot, disc] = footDisc(D, lang);
-    return `<section class="doc fit"><div class="lab">
+    return `<section class="doc fit" data-maxbase="15"><div class="lab">
 <div class="lt">${small('산업안전보건법 제115조 규정에 의한 경고표지', fo(D, 'l_title', lang))}</div>
 <div class="pbox">${small(data.product, '')}</div>
 <div class="sigpics"><div class="pics">${pics}</div><div class="sig">${sig}</div></div>
